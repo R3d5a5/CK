@@ -1,0 +1,253 @@
+<?xml version="1.0"?>
+<robot name="rover">
+
+  <!-- Основная база ровера -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="1.2 0.8 0.3"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.1 0.1 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="1.2 0.8 0.3"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="50"/>
+      <inertia ixx="5.0" ixy="0" ixz="0" iyy="3.0" iyz="0" izz="4.0"/>
+    </inertial>
+  </link>
+
+  <!-- Колеса -->
+  <link name="wheel_front_left">
+    <visual>
+      <origin rpy="1.5708 0 0"/> <!-- Поворот на 90 градусов вокруг X, чтобы цилиндр лежал горизонтально -->
+      <geometry>
+        <cylinder length="0.1" radius="0.2"/>
+      </geometry>
+      <material name="dark_gray">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0"/> <!-- То же для коллизии -->
+      <geometry>
+        <cylinder length="0.1" radius="0.2"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="3"/>
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/>
+    </inertial>
+  </link>
+
+  <link name="wheel_front_right">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.1" radius="0.2"/>
+      </geometry>
+      <material name="dark_gray">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.1" radius="0.2"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="3"/>
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/>
+    </inertial>
+  </link>
+
+  <link name="wheel_rear_left">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.1" radius="0.2"/>
+      </geometry>
+      <material name="dark_gray">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.1" radius="0.2"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="3"/>
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/>
+    </inertial>
+  </link>
+
+  <link name="wheel_rear_right">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.1" radius="0.2"/>
+      </geometry>
+      <material name="dark_gray">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder length="0.1" radius="0.2"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="3"/>
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/>
+    </inertial>
+  </link>
+
+  <!-- Платформа для крепления дронпорта -->
+  <link name="droneport_mount">
+    <visual>
+      <geometry>
+        <box size="0.7 0.7 0.05"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.0 0.0 0.8 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.7 0.7 0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="5"/>
+      <inertia ixx="0.3" ixy="0" ixz="0" iyy="0.3" iyz="0" izz="0.3"/>
+    </inertial>
+  </link>
+
+  <!-- Камера -->
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <box size="0.1 0.15 0.08"/>
+      </geometry>
+      <material name="white">
+        <color rgba="0.9 0.9 0.9 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.1 0.15 0.08"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- Соединения колес -->
+  <joint name="wheel_front_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_front_left"/>
+    <origin xyz="0.5 0.45 -0.15"/> <!-- Сдвинули вперёд для соответствия размерам базы -->
+    <axis xyz="0 1 0"/> <!-- Ось вращения вдоль Y -->
+  </joint>
+
+  <joint name="wheel_front_right_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_front_right"/>
+    <origin xyz="0.5 -0.45 -0.15"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="wheel_rear_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_rear_left"/>
+    <origin xyz="-0.5 0.45 -0.15"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="wheel_rear_right_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_rear_right"/>
+    <origin xyz="-0.5 -0.45 -0.15"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- Крепление для дронпорта -->
+  <joint name="droneport_mount_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="droneport_mount"/>
+    <origin xyz="0.0 0.0 0.25"/>
+  </joint>
+
+  <!-- Камера -->
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.5 0.0 0.2"/>
+  </joint>
+
+  <!-- Солнечные панели -->
+  <link name="solar_panel">
+    <visual>
+      <geometry>
+        <box size="0.8 0.6 0.02"/>
+      </geometry>
+      <material name="dark_blue">
+        <color rgba="0.0 0.2 0.4 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.8 0.6 0.02"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2"/>
+      <inertia ixx="0.2" ixy="0" ixz="0" iyy="0.15" iyz="0" izz="0.3"/>
+    </inertial>
+  </link>
+
+  <joint name="solar_panel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="solar_panel"/>
+    <origin xyz="0.0 0.0 0.35"/>
+  </joint>
+
+  <!-- Антенна -->
+  <link name="antenna_link">
+    <visual>
+      <geometry>
+        <cylinder length="0.4" radius="0.02"/>
+      </geometry>
+      <material name="silver">
+        <color rgba="0.8 0.8 0.8 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.4" radius="0.2"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.3"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/>
+    </inertial>
+  </link>
+
+  <joint name="antenna_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="antenna_link"/>
+    <origin xyz="-0.4 0.0 0.35"/>
+  </joint>
+
+</robot>
